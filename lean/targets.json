@@ -9,5 +9,33 @@
   "harness_revision": "4b61356bc65d05ed90cee2f342db5cae1e8c2381",
   "repository": "lean4human/L4H-20261216-005612-61D8-HofstadterProductMinusOnePositiveNaturalDensity",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "state": "preparing",
+      "target_digest": "c922e54cca2a0d8cd779218b793bc840d18d8cd5a0c1afcfa3b6c11862b31749",
+      "source": {
+        "revision": "9cc5bd0c5d45c7938160e72516ce8725f92a816a",
+        "path": "README.md",
+        "sha256": "b0c5da9588cb5aabae4259e94c02ffc6318aad786e5f4cca44fd7ab37007e7cd",
+        "authors": [
+          "Douglas Hofstadter"
+        ],
+        "locator": "Paul Erdős, Problems and results on combinatorial number theory III, Springer, 1977, printed p. 71 (PDF page 29), paragraph beginning “Another of his problems.”",
+        "prior_credit": "Douglas Hofstadter posed the question, and Paul Erdős recorded it in 1977. Samuel Korsky proved positive lower density and introduced the interval coding idea. Dominik Opwis’s manuscript gives the counting asymptotic and credits Claude agents with developing the argument, writing the manuscript and formalizing it under his direction. Palomar registers the Lean proof with Dominik Opwis as author. The limit is two thirds, which answers the existence and positivity question."
+      },
+      "reading": {
+        "en": {
+          "statement": "Start with the natural numbers $2$ and $3$. In each round keep every value already obtained and adjoin $ab-1$ for every pair of distinct values $a,b$ already obtained. Let $A$ be the set of values obtained in any round. Does $A$ have positive natural density? That is, does there exist a real number $d>0$ such that\n$$\n\\lim_{n\\to\\infty}\\frac{\\lvert A\\cap\\{0,1,\\ldots,n-1\\}\\rvert}{n}=d\n$$\nas $n$ runs through the positive integers?",
+          "title": "Does Hofstadter’s product minus one sequence have positive natural density?",
+          "value": "The literal reading asks whether the proportion of generated values converges to a positive limit. The Lean statement captures both existence and strict positivity in one proposition."
+        },
+        "zh": {
+          "statement": "从自然数 $2$ 和 $3$ 开始。每一轮保留此前得到的所有数，并对其中每对不同的数 $a,b$ 加入 $ab-1$。记 $A$ 为所有轮次得到的数所组成的集合。$A$ 是否具有正自然密度？也就是说，当 $n$ 取遍正整数时，是否存在实数 $d>0$ 满足以下极限等式？\n$$\n\\lim_{n\\to\\infty}\\frac{\\lvert A\\cap\\{0,1,\\ldots,n-1\\}\\rvert}{n}=d\n$$",
+          "title": "霍夫施塔特乘积减一数列是否具有正自然密度？",
+          "value": "按原问的字面读法，需要判断生成值所占比例是否收敛到一个正数。Lean 命题同时刻画极限的存在性和严格正性。"
+        }
+      }
+    }
+  }
 }
