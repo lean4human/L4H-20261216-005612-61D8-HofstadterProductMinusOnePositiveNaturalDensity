@@ -1,0 +1,73 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "对构造树做归纳，叶至少为二，内部节点的两个输入至少为二，乘积减一至少为三。因此零和一都排除在成员之外。",
+      "clause": "initial-values",
+      "conclusion": "种子二和三都在最小闭包中。递归构造子有两个成员前提，所以每个有限构造树的叶都由这两个种子给出。",
+      "definitions": "印刷下标一和二表示初始位置。轮次模型把这两个位置的值合为第零轮集合，Lean 用两个零元构造子表达相同的成员事实。",
+      "dependencies": "初值由 Er77c 第 71 页的两个带下标的等式直接确定。2C1E 的 Nat.rec 初值与 Opwis 的 two 和 three 构造子均可逐项对应。",
+      "hypotheses": "两个种子已是不同自然数。不同值的旁条件用于后续配对，两条种子构造子无需任何已有成员作前提。",
+      "nonvacuity": "第零轮已有两个不同成员，可在首轮合法配对得到五。由于五大于两个种子，首轮确实扩大集合。",
+      "quantifiers": "种子对应两个无前提的具体成员证明。每个自然数的成员资格仍由归纳定义决定，命题无需量化可选的初始元素。",
+      "scope_and_credit": "霍夫施塔特的题由埃尔德什记下。计数定理固定使用二和三，以种子产生的同一集合为研究对象，更换种子会改变成员和后续可用配对。",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "输入二与二会产生数值三，但这次配对仍被拒绝。三由种子独立获得，即使两份成员证明表示同一个值，也不能通过相异性条件。",
+      "clause": "distinct-product-minus-one",
+      "conclusion": "给定任意合法配对即可构造其产物的成员证明。反向察看非种子的构造树根节点，可恢复两份输入证明和相异性。",
+      "definitions": "旧成员作为构造子的递归前提，输出是两者相乘后减一。积满足交换律，交换两个不同输入得到同一数值和同一计数结果。",
+      "dependencies": "Opwis 的 Gen.mul_sub_one 与本站 step 参数同形。对两个递归前提分别应用归纳假设后，原相异性证明可原样传给对应构造子。",
+      "hypotheses": "两项前提都要求实际成员。由旧成员至少为二且两值不同，最小可能积为六，故减去一是通常的减法。",
+      "nonvacuity": "二和三是可用的非等值配对，产生五。首轮后可用二和五产生九，从而验证规则确实可重复使用。",
+      "quantifiers": "step 的隐式参数 a 与 b 覆盖任意两个自然数。给出两份成员证明与 a 不等于 b 的证明，就可对该对使用规则。",
+      "scope_and_credit": "Er77c 明写 “two distinct elements”。冻结稿明确以值为成员，Opwis 也使用不同的集合成员，所以两个作品的规则同属一个最小闭包。",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "第零轮对应只有种子的树。重复推导得到的是相同自然数的成员命题，有限前缀内的集合基数只为该数贡献一个单位。",
+      "clause": "generated-set",
+      "conclusion": "对轮次做归纳，前一轮的成员沿用其证明，新产物使用 step。反向对构造树做归纳，内部节点对应两个子树轮次的最大值再加一。",
+      "definitions": "轮次并集包含两个种子。任取并集中的两个不同成员，由轮次单调性可在两者出现轮次的最大值处同时选到，下一轮纳入产物。",
+      "dependencies": "2C1E 的 admitted Target 第 3–10 行用递推并集实现同一闭包。固定 Opwis 解答第 20–29 行用双向构造子归纳联系其两个同形定义。",
+      "hypotheses": "轮次递推中的旧集合并项保证单调性。归纳构造出的证明长期可用，故在较早轮次各自得到的两个输入也能作同一轮的配对。",
+      "nonvacuity": "由两条种子证明起步，经五得到九。继续对任意已生成且大于二的值乘二减一，输出严格增大，产生无限多个不同成员。",
+      "quantifiers": "任意自然数 m 都可比较两个成员命题。轮次定义要求存在一个有限轮次包含 m，归纳谓词要求存在一棵有限构造树产生 m。",
+      "scope_and_credit": "埃尔德什的 repeated append 对应全部有限轮次的并集。论文的最小正整数闭包也由这两种子与规则生成，正整数域与 Lean 自然数域在生成成员上相同。",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "对所有正截点，比例都在零与一之间，所以任一极限也在此闭区间。严格不等式排除零。另对构造子归纳可见模三余一从未生成，本集合的极限至多为三分之二。",
+      "clause": "positive-density",
+      "conclusion": "固定 Opwis 定理给出三分之二为极限。分子二与分母三均为正，因而这个确切实数也满足目标的正性合取项。",
+      "definitions": "对有限前缀计数并除以截点所得比例的普通实数极限即自然密度。该比例有界，故上下极限相同且为正与这里的存在命题等价。",
+      "dependencies": "从 Opwis 的三分之二极限取该数的一半，收敛可推出 2C1E 所需的最终正下界。Korsky 的下界只提供这条推论覆盖的性质。",
+      "hypotheses": "正性用严格不等式零小于 d 表示。即使集合无限，若其前缀计数是相对于截点的低阶量，比例极限仍是零，无法满足这条不等式。",
+      "nonvacuity": "一般集合可包含全部偶数，并在远大于以往前缀的交替区段中纳入全部奇数。比例有正下界却可逼近两个不同值，因此收敛要求提供实质内容。",
+      "quantifiers": "有一个固定实数 d 同时满足严格正性和极限，见证不能随截点变动。收敛展开为对每个正误差存在一个最终有效的截点阈值。",
+      "scope_and_credit": "Er77c 的问句只问是否有正密度。Formal Conjectures 把这个字面读法登记为 exact_density。Opwis 与 Claude 给出的精确极限属于既有解答。",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "n 等于零时计数集合为空，Lean 实数零除取零。n 等于一时只可能计零，而零无法生成。这两个截点均在 atTop 的有限初段。",
+      "clause": "density-limit",
+      "conclusion": "对 n 为正整数，Opwis 的闭区间计数除以 n 趋于三分之二。减去可能被纳入的端点 n 后，两个比例之差至多为 n 的倒数，极限相同。",
+      "definitions": "计数集合由 m 小于 n 与生成谓词合取定义，是零至 n 减一的子集。Set.ncard 先给出自然数基数，再转为实数除以 n。",
+      "dependencies": "E424.hasDensity_two_thirds 第 279–298 行把同一计数识别为过滤后的 Finset.range 基数。固定 Palomar Solution 以 generated_iff 改写成员谓词后直接使用该定理。",
+      "hypotheses": "被计数的对象是值，每个成员只出现一次，并且分母是前缀长度。正截点上分母的实数强制转换保持正性，常规比例运算适用。",
+      "nonvacuity": "截点五时半开前缀只计二和三，比例为五分之二。截点六首次计入五，得到二分之一，体现严格上界和固定分母都参与计数。",
+      "quantifiers": "趋向 atTop 的变量 n 取自然数。每个误差容许量都须有阈值，使全部较大截点的比例接近同一个 d，包含任何趋于无穷的截点子列。",
+      "scope_and_credit": "Opwis 稿第 10 节把缺失的可允许整数计数控制为低阶项。按模三允许的两个剩余类给出主项三分之二，所以该渐近式覆盖自然密度而且提供正见证。",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "7e3447db059b0b1bdab110d220979dec99afc951697b5910f0bd8530620e5a85",
+  "repository": "lean4human/L4H-20261216-005612-61D8-HofstadterProductMinusOnePositiveNaturalDensity",
+  "reviewer_operation": "site-review-1iZpOgpSEAGFh9k_9T1NZKX01XpdA4Fj9FReoGWoetY",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "Er77c 第 71 页的实际版面先写 D. Hofstadter，随后在 “Another of his problems” 段依次给出两个种子、不同元素的产品减一、追加、反复执行以及正密度问句。两个零前提构造子和唯一的递归构造子给出有限轮次并集的最小闭包，严格正的实数见证及归一化计数极限完整表达该问句的自然密度读法。2C1E 的固定目标先取同一闭包，再对充分大的截点给出统一正下界。正极限自动给出这个界。一般数集即使包含全部偶数，交替纳入增长远快于先前前缀的整块奇数，仍可在子列上分别逼近一和二分之一。Opwis 定理 1.1 与第 10 节给出同一闭包在一至 n 内的计数为三分之二乘 n 加低阶项。到零至 n 减一的半开前缀只可能少计 n，比例差至多为 n 的倒数。固定解答 Hofstadter.density_eq_two_thirds 采用同一半开前缀，其三个构造子与当前目标可逐个双向归纳。取三分之二即同时满足存在性和严格正性。",
+  "source_digest": "77d15752b0ad00542bc8a5e28bcd6f880764c236a925683e56f60814239fb469",
+  "target_id": "proposition"
+}
