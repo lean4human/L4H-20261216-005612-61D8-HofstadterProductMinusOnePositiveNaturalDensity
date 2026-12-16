@@ -15,9 +15,9 @@
       "state": "preparing",
       "target_digest": "c922e54cca2a0d8cd779218b793bc840d18d8cd5a0c1afcfa3b6c11862b31749",
       "source": {
-        "revision": "9cc5bd0c5d45c7938160e72516ce8725f92a816a",
+        "revision": "049c9eb3b852a10fee2d34188505db905e0fc0a5",
         "path": "README.md",
-        "sha256": "b0c5da9588cb5aabae4259e94c02ffc6318aad786e5f4cca44fd7ab37007e7cd",
+        "sha256": "77d15752b0ad00542bc8a5e28bcd6f880764c236a925683e56f60814239fb469",
         "authors": [
           "Douglas Hofstadter"
         ],
